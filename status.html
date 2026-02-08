@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background-color: #f4f4f4;
+            transition: background-color 0.4s;
+        }
+        .task {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .status {
+            font-size: 18px;
+            color: red;
+            margin: 10px 0;
+        }
+        .time {
+            font-size: 14px;
+            color: gray;
+        }
+        button {
+            padding: 8px;
+            margin-top: 8px;
+            width: 48%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>My Tasks</h2>
+
+<div class="task">
+    <h3>Learn JavaScript</h3>
+    <p class="status">Pending</p>
+    <p class="time"></p>
+    <button class="actionBtn">Start</button>
+    <button class="resetBtn">Reset</button>
+</div>
+
+<div class="task">
+    <h3>Build Mini Project</h3>
+    <p class="status">Pending</p>
+    <p class="time"></p>
+    <button class="actionBtn">Start</button>
+    <button class="resetBtn">Reset</button>
+</div>
+
+<div class="task">
+    <h3>Revise Concepts</h3>
+    <p class="status">Pending</p>
+    <p class="time"></p>
+    <button class="actionBtn">Start</button>
+    <button class="resetBtn">Reset</button>
+</div>
+
+<script>
+let tasks = document.querySelectorAll(".task");
+
+tasks.forEach(function(task){
+    let status = task.querySelector(".status");
+    let time = task.querySelector(".time");
+    let actionBtn = task.querySelector(".actionBtn");
+    let resetBtn = task.querySelector(".resetBtn");
+
+    actionBtn.addEventListener("click", function(){
+        if(status.innerText === "Pending"){
+            status.innerText = "In Progress";
+            status.style.color = "orange";
+            actionBtn.innerText = "Complete";
+        } 
+        else {
+            status.innerText = "Completed ✅";
+            status.style.color = "green";
+            actionBtn.innerText = "Done";
+            actionBtn.disabled = true;
+
+            let now = new Date();
+            time.innerText = "Completed at: " + now.toLocaleTimeString();
+
+            document.body.style.backgroundColor = "#d4edda";
+        }
+    });
+
+    resetBtn.addEventListener("click", function(){
+        status.innerText = "Pending";
+        status.style.color = "red";
+        actionBtn.innerText = "Start";
+        actionBtn.disabled = false;
+        time.innerText = "";
+
+        document.body.style.backgroundColor = "#f4f4f4";
+    });
+});
+</script>
+
+</body>
+</html>
